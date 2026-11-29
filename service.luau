@@ -1,3 +1,4 @@
+--!nonstrict
 -- The service is the sole owner of session timing and transitions.
 -- Wall clock deadlines keep countdowns correct across delayed ticks and suspend.
 noctalia.setUpdateInterval(60000)

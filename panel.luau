@@ -1,3 +1,4 @@
+--!nonstrict
 -- The service owns every session transition and timestamp. This panel only
 -- formats those timestamps for display and keeps the editable timer draft.
 local mode = "TIMER"

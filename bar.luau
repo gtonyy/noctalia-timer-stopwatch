@@ -1,3 +1,4 @@
+--!nonstrict
 local mode = "TIMER"
 local status = "IDLE"
 local display = "00:00"
