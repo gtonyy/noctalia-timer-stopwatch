@@ -1,0 +1,36 @@
+id = "local/timer-stopwatch"
+name = "Timer Stopwatch"
+version = "1.0.0"
+plugin_api = 43
+author = "local"
+license = "MIT"
+icon = "timer"
+description = "A combined countdown timer and stopwatch."
+
+[[setting]]
+key = "alarm"
+type = "bool"
+label_key = "settings.alarm.label"
+description_key = "settings.alarm.description"
+default = true
+
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+
+  [widget.actions]
+  middle = "none"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 360
+height = "content"
+max_height = 371
+placement = "attached"
+position = "auto"
+open_near_click = true
+
+[[service]]
+id = "service"
+entry = "service.luau"

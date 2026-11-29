@@ -1,0 +1,4 @@
+{
+  "settings.alarm.label": "Play completion alarm",
+  "settings.alarm.description": "Play the bundled alarm sound once when a timer reaches zero."
+}
