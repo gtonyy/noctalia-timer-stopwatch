@@ -1,0 +1,11 @@
+[[plugin]]
+id = "local/timer-stopwatch"
+name = "Timer Stopwatch"
+version = "1.0.2"
+author = "local"
+license = "MIT"
+icon = "timer"
+description = "A combined countdown timer and stopwatch."
+deprecated = false
+plugin_api = 43
+tags = ["timer", "stopwatch"]

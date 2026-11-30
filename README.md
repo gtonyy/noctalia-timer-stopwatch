@@ -1,42 +1,44 @@
-# Timer Stopwatch
+# Timer Stopwatch for Noctalia
 
-A Noctalia plugin for a countdown timer and stopwatch, with a compact bar widget and a shared control panel.
+A countdown timer and stopwatch plugin for Noctalia, distributed as a custom Git plugin source.
 
-## Plugin
+## Install
 
-| Item | ID |
-| --- | --- |
-| Plugin | `local/timer-stopwatch` |
-| Bar widget | `local/timer-stopwatch:bar` |
-| Control panel | `local/timer-stopwatch:panel` |
-| Background service | `local/timer-stopwatch:service` |
+Noctalia 5.6 or newer is required. In a terminal, add this repository as a plugin source and enable the plugin:
 
-## Usage
+```sh
+noctalia msg plugins source add timer-stopwatch git https://github.com/gtonyy/noctalia-timer-stopwatch
+noctalia msg plugins enable local/timer-stopwatch
+```
 
-- Open the control panel from the configured Noctalia time button, left-clicking the bar widget, or by running `noctalia msg panel-toggle local/timer-stopwatch:panel`.
-- Add **Timer Stopwatch → bar** to a bar once. It automatically displays the active session and renders no content while idle.
-- The panel switches between Timer and Stopwatch while idle. It shows the active session when opened.
-- Bar actions: left click opens the panel; right click pauses or resumes a session, or dismisses a completed timer alarm; middle click clears the session.
+After enabling it, add **Timer Stopwatch → bar** once through the bar's **Add Widget** interface. The widget appears while a timer or stopwatch session is active and has no visible content while idle.
 
-## Timer
+Open the control panel by left-clicking the bar widget or running:
 
-- Configure hours, minutes, and seconds with inline numeric editing or the increment and decrement buttons.
-- The large display previews the edited duration before the timer starts.
-- Start, pause, resume, reset, clear, or apply an edited duration to an active countdown.
-- Edits made during a countdown stay pending until applied.
-- Deadline-based timing accounts for delayed updates and system suspend.
-- On completion, Noctalia displays a notification and can play the bundled alarm sound once. Dismiss the alarm from the panel or bar.
+```sh
+noctalia msg panel-toggle local/timer-stopwatch:panel
+```
 
-## Stopwatch
+To get later plugin updates:
 
-- Start from zero, pause, resume, reset, or clear.
-- The panel shows elapsed time to hundredths of a second; the bar uses a compact whole-second display.
+```sh
+noctalia msg plugins update timer-stopwatch
+```
 
-## Settings and requirements
+## Features
 
-- **Play completion alarm** controls whether the bundled sound plays when a countdown reaches zero. Noctalia still shows the completion notification when sound is disabled.
-- There are no external package or command dependencies.
+- Countdown timer with hours, minutes, and seconds, live duration preview, direct numeric editing, and increment/decrement controls.
+- Start, pause, resume, reset, clear, and apply a pending duration edit to an active countdown.
+- Deadline-based countdown timing that accounts for delayed updates and system suspend.
+- Stopwatch with start, pause, resume, reset, and clear controls.
+- Panel readouts to hundredths of a second and compact whole-second bar displays.
+- Optional one-shot completion alarm sound and a Noctalia completion notification.
+- One active timer or stopwatch at a time; session state is in memory and resets when the plugin service or Noctalia restarts.
 
-## Session behavior
+## Bar controls
 
-Only one timer or stopwatch can be active at a time. Session state is held in memory and is cleared when Noctalia or the plugin service restarts. Starting the other mode requires clearing the current session first. Stopwatch lap tracking and press-and-hold arrow repeat are not included.
+- Left click opens the control panel.
+- Right click pauses/resumes the session or dismisses a completed timer alarm.
+- Middle click clears the session.
+
+The alarm sound can be enabled or disabled with **Play completion alarm** in the plugin settings. The plugin has no external package or command dependencies.
